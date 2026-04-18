@@ -13,7 +13,7 @@ function Navbar() {
   const [popUp, setpopUp] = useState(false);
   const NAVBAR_LIST = [
     { title: "about", url: "/" },
-    { title: "products", url: "/products" },
+    { title: "animals", url: "/animals" },
   ];
   function LogOut() {
     localStorage.clear();

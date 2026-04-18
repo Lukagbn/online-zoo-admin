@@ -3,6 +3,8 @@
 }
 .header {
   height: 110px;
+  width: calc(100% - 70px);
+  margin-left: auto;
   display: flex;
   align-items: center;
   background-color: #f58021;
