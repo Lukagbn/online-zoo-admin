@@ -1,0 +1,57 @@
+.animalManager {
+  margin-top: 30px;
+  h2 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-align: center;
+    text-decoration: underline;
+  }
+  .selector {
+    margin-block: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .dropDown {
+      cursor: pointer;
+      background-color: #fff;
+      border-radius: 10px;
+      justify-content: center;
+      align-items: center;
+      width: 80px;
+      height: 49px;
+      padding: 7px 20px;
+      display: flex;
+      position: relative;
+      ul {
+        background-color: #fff;
+        border-radius: 10px;
+        width: 100%;
+        list-style: none;
+        position: absolute;
+        top: 110%;
+        text-align: center;
+        li {
+          padding: 10px;
+          transition: 0.2s ease-in-out;
+          &:hover {
+            background-color: #4f46e5;
+            color: #ffffff;
+          }
+          &:nth-of-type(1) {
+            border-top-right-radius: 10px;
+            border-top-left-radius: 10px;
+          }
+          &:nth-of-type(2) {
+            border-bottom-right-radius: 10px;
+            border-bottom-left-radius: 10px;
+          }
+        }
+      }
+    }
+    span {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+}

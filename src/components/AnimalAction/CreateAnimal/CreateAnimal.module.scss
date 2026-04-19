@@ -1,0 +1,19 @@
+.form {
+  display: flex;
+  flex-direction: column;
+
+  .submitForm {
+    border-radius: 5px;
+    height: 74px;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 21.9px;
+    transition: all 0.4s ease-in-out;
+    &Post {
+      background-color: rgb(0, 188, 41);
+    }
+  }
+}
