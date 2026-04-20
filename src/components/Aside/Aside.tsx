@@ -8,9 +8,6 @@ import { usePathname, useRouter } from "next/navigation";
 const ASIDE_LIST = [
   { title: "Dashboard", url: "/" },
   { title: "Animals", url: "/animals" },
-  //   { title: "Animals", url: "/animals" },
-  //   { title: "Animals", url: "/animals" },
-  //   { title: "Animals", url: "/animals" },
 ];
 
 function Aside() {

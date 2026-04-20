@@ -7,8 +7,6 @@ function AsideIcons({ title }: { title: string }) {
       return <Paw />;
     case "dashboard":
       return <Dashboard />;
-    case "calendar":
-      return <Paw />;
     case "in_person":
       return <Paw />;
     case "location":

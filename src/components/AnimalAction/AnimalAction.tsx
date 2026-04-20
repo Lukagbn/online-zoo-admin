@@ -6,7 +6,7 @@ function AnimalAction({ method }: { method: string }) {
   function selectAnimalAction(method: string) {
     switch (method) {
       case "POST":
-        return <CreateAnimal method="POST" />;
+        return <CreateAnimal />;
       case "PATCH":
         return <UpdateAnimal />;
     }

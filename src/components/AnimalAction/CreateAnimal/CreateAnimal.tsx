@@ -1,6 +1,8 @@
+"use client";
 import FormGroup from "@/components/FormGroup/FormGroup";
 import React, { ChangeEvent, useState } from "react";
 import styles from "./CreateAnimal.module.scss";
+import Link from "next/link";
 
 interface AnimalProps {
   name: string;
@@ -8,7 +10,7 @@ interface AnimalProps {
   description: string;
 }
 
-function CreateAnimal({ method }: { method: string }) {
+function CreateAnimal() {
   const [nameError, setNameError] = useState<string | null>(null);
   const [success, setSuccess] = useState<boolean | false>(false);
   const [commonNameError, setcommonNameError] = useState<string | null>(null);
@@ -16,6 +18,23 @@ function CreateAnimal({ method }: { method: string }) {
   const [name, setName] = useState<string | null>(null);
   const [commonName, setcommonName] = useState<string | null>(null);
   const [description, setDescription] = useState<string | null>(null);
+  async function createAnimal(data: AnimalProps) {
+    try {
+      const res = await fetch(
+        "https://online-zoo-backend.onrender.com/animals",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        },
+      );
+      if (!res.ok) {
+        console.log(await res.json());
+      }
+    } catch (error) {
+      console.log("error:", error);
+    }
+  }
   function checkName(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const input = e.target.value;
     setName(input);
@@ -53,23 +72,6 @@ function CreateAnimal({ method }: { method: string }) {
       setdescriptionError(null);
     }
   }
-  async function createAnimal(data: AnimalProps) {
-    try {
-      const res = await fetch(
-        "https://online-zoo-backend.onrender.com/animals",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
-        },
-      );
-      if (!res.ok) {
-        console.log(await res.json());
-      }
-    } catch (error) {
-      console.log("error:", error);
-    }
-  }
   function validateAll() {
     let isValid = true;
     if (!name || name.length === 0) {
@@ -96,18 +98,16 @@ function CreateAnimal({ method }: { method: string }) {
     return isValid;
   }
   const handleSubmit = () => {
-    if (method === "POST") {
-      const isValid = validateAll();
-      if (isValid) {
-        createAnimal({
-          name: name!,
-          commonName: commonName!,
-          description: description!,
-        });
-        setSuccess(true);
-      } else {
-        setSuccess(false);
-      }
+    const isValid = validateAll();
+    if (isValid) {
+      createAnimal({
+        name: name!,
+        commonName: commonName!,
+        description: description!,
+      });
+      setSuccess(true);
+    } else {
+      setSuccess(false);
     }
   };
   return (
@@ -143,6 +143,7 @@ function CreateAnimal({ method }: { method: string }) {
       >
         Create new animal
       </button>
+      <Link href={"/animals/details"}>Go To Details</Link>
       {success && <span>Request fullfilled</span>}
     </form>
   );
