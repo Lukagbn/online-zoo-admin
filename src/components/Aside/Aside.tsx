@@ -8,6 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 const ASIDE_LIST = [
   { title: "Dashboard", url: "/" },
   { title: "Animals", url: "/animals" },
+  { title: "Remove", url: "/remove" },
 ];
 
 function Aside() {
@@ -16,7 +17,8 @@ function Aside() {
   return (
     <aside className={styles.aside}>
       {ASIDE_LIST.map((item, index) => {
-        const isActive = pathname === item.url;
+        const isActive =
+          item.url === "/" ? pathname === "/" : pathname.startsWith(item.url);
         return (
           <div
             key={index}

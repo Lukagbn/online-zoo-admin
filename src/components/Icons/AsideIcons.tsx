@@ -1,5 +1,6 @@
 import Dashboard from "./Dashboard";
 import Paw from "./Paw";
+import Remove from "./Remove";
 
 function AsideIcons({ title }: { title: string }) {
   switch (title.toLowerCase()) {
@@ -7,6 +8,8 @@ function AsideIcons({ title }: { title: string }) {
       return <Paw />;
     case "dashboard":
       return <Dashboard />;
+    case "remove":
+      return <Remove />;
     case "in_person":
       return <Paw />;
     case "location":

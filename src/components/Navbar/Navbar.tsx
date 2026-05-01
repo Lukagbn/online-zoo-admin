@@ -9,7 +9,10 @@ function Navbar() {
     <>
       <header className={styles.header}>
         <div className={`${styles.container} ${layout.container}`}>
-          <Link href={"#"} className={styles.logo}>
+          <Link
+            href={"https://online-zoo-react.vercel.app/"}
+            className={styles.logo}
+          >
             <Logo color="black" />
           </Link>
           <h1 className={styles.visuallyHidden}>online-zoo</h1>

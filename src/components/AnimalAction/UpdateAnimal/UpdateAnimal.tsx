@@ -30,12 +30,9 @@ function UpdateAnimal() {
   const [animal, setAnimal] = useState<AnimalProps | null>(null);
   const [scientificName, setScientificName] = useState<boolean | false>(false);
   const [description, setDescription] = useState<boolean | false>(false);
-  const [imageFile, setImageFile] = useState<File | null>(null);
   const [editedScientificName, setEditedScientificName] = useState<
     string | null
   >("");
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [editedDescription, setEditedDescription] = useState<string | null>("");
 
   async function findById() {
@@ -55,9 +52,6 @@ function UpdateAnimal() {
       setAnimal(result);
       setEditedScientificName(result.scientificName);
       setEditedDescription(result.description);
-      setImagePreview(null);
-      setImageFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = "";
     } catch (error) {
       console.log("error", error);
     }
@@ -65,8 +59,7 @@ function UpdateAnimal() {
   async function updateAnimalInfo() {
     const nothingChanged =
       animal?.scientificName === editedScientificName &&
-      animal?.description === editedDescription &&
-      imageFile === null;
+      animal?.description === editedDescription;
     if (nothingChanged) {
       alert("You should enter at least one data!");
       return;
@@ -78,9 +71,6 @@ function UpdateAnimal() {
     }
     if (editedDescription !== animal?.description) {
       formData.append("description", editedDescription ?? "");
-    }
-    if (imageFile) {
-      formData.append("image", imageFile);
     }
     try {
       const res = await fetch(
@@ -127,49 +117,20 @@ function UpdateAnimal() {
         <div className={styles.previewBox}>
           <div className={styles.petCard}>
             <div className={styles.cardHeader}>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                style={{ display: "none" }}
-                onChange={(e) => {
-                  const file = e.target.files?.[0] ?? null;
-                  setImageFile(file);
-                  if (file) {
-                    setImagePreview(URL.createObjectURL(file));
-                  }
-                }}
-              />
               <img
-                onClick={() => fileInputRef.current?.click()}
                 style={
-                  imagePreview || animal.image
-                    ? { cursor: "pointer", maxWidth: "100%", height: "auto" }
+                  animal.image
+                    ? { maxWidth: "100%", height: "auto" }
                     : {
-                        cursor: "pointer",
                         maxWidth: "50px",
                         height: "50px",
                         margin: "auto",
                         display: "block",
                       }
                 }
-                src={imagePreview ?? animal.image ?? "/animalMissing.svg"}
+                src={animal.image ?? "/animalMissing.svg"}
                 alt="animal"
               />
-
-              <button
-                style={{ position: "absolute", right: "0px" }}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setImageFile(null);
-                  setImagePreview(null);
-                  if (fileInputRef.current) fileInputRef.current.value = "";
-                }}
-              >
-                Restore
-              </button>
-
               <p>{animal.animalId.name}</p>
             </div>
             <div className={styles.cardBody}>

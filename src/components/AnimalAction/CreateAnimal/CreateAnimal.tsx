@@ -143,8 +143,10 @@ function CreateAnimal() {
       >
         Create new animal
       </button>
-      <Link href={"/animals/details"}>Go To Details</Link>
-      {success && <span>Request fullfilled</span>}
+      <Link className={styles.goTo} href={"/animals/details"}>
+        Go To Details
+      </Link>
+      {success && <span>Animal Created!</span>}
     </form>
   );
 }

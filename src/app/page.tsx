@@ -2,8 +2,10 @@
 import Image from "next/image";
 import styles from "./page.module.scss";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
   const [totalAnimals, setTotalAnimals] = useState<number | null>(null);
   async function fetchAnimals() {
     try {
@@ -12,7 +14,6 @@ export default function Home() {
       );
       const result = await res.json();
       setTotalAnimals(result.data.length);
-      console.log(result);
     } catch (error) {
       console.log("error: ", error);
     }
@@ -20,16 +21,18 @@ export default function Home() {
   useEffect(() => {
     fetchAnimals();
   }, []);
+
   return (
     <div className={styles.dashboard}>
       <h2>Dashboard</h2>
       <div className={styles.card}>
-        <p>Total Animals</p>
-        <p>{totalAnimals}</p>
-      </div>
-      <div className={styles.card}>
-        <p>Total Animals</p>
-        <p>{totalAnimals}</p>
+        <h3>Total Animals</h3>
+        <p>{totalAnimals ?? "Loading..."}</p>
+        <button
+          onClick={() => router.push("https://online-zoo-react.vercel.app/")}
+        >
+          View
+        </button>
       </div>
     </div>
   );
